@@ -1,0 +1,13 @@
+{
+  "name": "paa-ai-reading-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vercel": "latest"
+  }
+}

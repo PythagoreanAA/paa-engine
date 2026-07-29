@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAA | Birth Root Glyph Reading</title>
+  <meta name="description" content="PAA is a practical self-reading system that uses birthdate reduction to reveal recurring patterns in choice, strength, pressure, and growth." />
+  <meta property="og:title" content="PAA | Birth Root Glyph Reading" />
+  <meta property="og:description" content="See the pattern beneath your life. PAA helps you recognize what supports you, what challenges you, and what can be refined." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/preview.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#030611; --bg2:#07111e; --panel:#0b1323; --panel2:#101b31; --ink:#f3fbff; --text:#d9e8ef;
+      --muted:#93a8b5; --dim:#6e8290; --line:rgba(142,246,255,.16); --line2:rgba(185,88,223,.24);
+      --aqua:#8df8ff; --cyan:#3ee6e1; --teal:#11b7a7; --purple:#7c2a91; --violet:#bd64e7; --gold:#f2d17d;
+      --danger:#ff687c; --good:#51e8bf; --shadow:0 28px 90px rgba(0,0,0,.46); --radius:28px;
+      --serif:'Cormorant Garamond',serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 50% -10%,rgba(185,88,223,.32),transparent 34rem),radial-gradient(circle at 12% 15%,rgba(62,230,225,.16),transparent 26rem),radial-gradient(circle at 90% 4%,rgba(141,248,255,.10),transparent 20rem),linear-gradient(180deg,#030611 0%,#07111e 48%,#030611 100%)}
+    body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.23;background-image:linear-gradient(rgba(141,248,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(141,248,255,.06) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(circle at top,black,transparent 76%)}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 32px));margin-inline:auto}.serif{font-family:var(--serif)}
+    .site-header{position:sticky;top:0;z-index:999;backdrop-filter:blur(20px) saturate(140%);background:linear-gradient(180deg,rgba(3,6,17,.91),rgba(3,6,17,.72));border-bottom:1px solid var(--line);box-shadow:0 18px 52px rgba(0,0,0,.28)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:14px;min-width:max-content}.brand-mark{width:52px;height:52px;border:1px solid rgba(141,248,255,.28);border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(49,223,209,.14),rgba(185,88,223,.16));box-shadow:inset 0 0 28px rgba(141,248,255,.04),0 0 34px rgba(49,223,209,.08)}
+    .tetractys{display:grid;gap:4px}.tetra-row{display:flex;justify-content:center;gap:4px}.dot{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--aqua),var(--violet));box-shadow:0 0 12px rgba(141,248,255,.5)}
+    .brand-text{display:flex;flex-direction:column;text-transform:uppercase;font-weight:900;letter-spacing:.14em;font-size:11px;line-height:1.08}.brand-text span:nth-child(1){color:#fff}.brand-text span:nth-child(2){color:var(--aqua)}.brand-text span:nth-child(3){color:var(--violet)}
+    .desktop-links{display:flex;align-items:center;gap:8px}.desktop-links a,.menu-panel a{font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;color:#cfe4ed;border:1px solid rgba(141,248,255,.12);background:rgba(255,255,255,.035);border-radius:999px;padding:12px 15px;transition:.2s ease}.desktop-links a:hover,.desktop-links a.active{color:#031116;background:linear-gradient(135deg,var(--cyan),var(--aqua));border-color:rgba(141,248,255,.52);transform:translateY(-1px)}.desktop-links .cta{color:#fff;background:linear-gradient(135deg,rgba(185,88,223,.32),rgba(49,223,209,.14));border-color:rgba(185,88,223,.38)}
+    .menu-wrap{display:none;position:relative}.menu-btn{display:grid;grid-template-columns:auto auto;gap:10px;align-items:center;border:1px solid rgba(141,248,255,.24);background:rgba(255,255,255,.05);color:#fff;border-radius:999px;padding:12px 14px;font-weight:900;text-transform:uppercase;letter-spacing:.11em;cursor:pointer}.bars{width:22px;height:16px;display:grid;align-content:space-between}.bars i{display:block;height:2px;border-radius:9px;background:linear-gradient(90deg,var(--aqua),var(--violet))}.menu-panel{position:absolute;right:0;top:calc(100% + 14px);width:min(390px,calc(100vw - 32px));display:grid;gap:10px;padding:14px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(8,14,28,.98),rgba(3,6,17,.98));box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s ease}.menu-wrap.open .menu-panel{opacity:1;visibility:visible;transform:translateY(0)}.menu-panel a{border-radius:16px;padding:14px 15px}.menu-kicker{font-size:11px;color:var(--aqua);letter-spacing:.22em;text-transform:uppercase;font-weight:900;padding:4px 6px 10px;border-bottom:1px solid var(--line)}
+    .hero{padding:88px 0 34px}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;gap:10px;align-items:center;color:var(--aqua);font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;margin-bottom:22px}.eyebrow:before{content:"";width:42px;height:1px;background:linear-gradient(90deg,var(--aqua),transparent)}
+    h1,h2,h3{margin:0}.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(54px,8vw,112px);line-height:.88;letter-spacing:.025em;text-transform:uppercase;background:linear-gradient(180deg,#fff 0%,var(--aqua) 58%,#b987ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-lead{margin:26px 0 0;max-width:770px;font-size:clamp(18px,2vw,23px);line-height:1.72;color:#bfd4de}.hero-lead strong{color:#fff}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{border:0;border-radius:18px;padding:16px 20px;background:linear-gradient(135deg,var(--cyan),var(--aqua));color:#031116;font-size:13px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 16px 44px rgba(49,223,209,.16);transition:.2s ease;display:inline-flex;align-items:center;justify-content:center;gap:10px}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:rgba(255,255,255,.04);color:var(--aqua);border:1px solid rgba(141,248,255,.25);box-shadow:none}.btn.purple{background:linear-gradient(135deg,var(--violet),var(--aqua));color:#06101a}.btn.full{width:100%}
+    .proof-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}.proof{padding:16px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03)}.proof b{display:block;color:#fff;font-size:20px}.proof span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.10em;margin-top:5px;line-height:1.45}
+    .diagnostic-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:34px;background:radial-gradient(circle at top,rgba(141,248,255,.09),transparent 18rem),linear-gradient(180deg,rgba(16,27,49,.92),rgba(5,9,20,.98));box-shadow:var(--shadow);padding:28px}.diagnostic-card:before{content:"";position:absolute;inset:-2px;background:conic-gradient(from 220deg,transparent,var(--aqua),transparent,var(--violet),transparent);opacity:.18;filter:blur(18px)}.diagnostic-card>*{position:relative}.orb{width:170px;height:170px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(141,248,255,.32);background:radial-gradient(circle at 50% 35%,rgba(185,88,223,.56),rgba(5,9,20,.98) 64%);box-shadow:inset 0 0 42px rgba(141,248,255,.08),0 0 92px rgba(49,223,209,.12)}.orb span{font-family:var(--serif);font-size:88px;color:var(--aqua)}.card-title{text-align:center;font-family:var(--serif);font-size:38px;line-height:1.05}.card-sub{text-align:center;color:var(--muted);line-height:1.7;margin:12px auto 22px;max-width:420px}.mini-list{display:grid;gap:10px}.mini-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid rgba(141,248,255,.10);background:rgba(255,255,255,.035);border-radius:16px}.mini-item i{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 16px rgba(141,248,255,.55);margin-top:8px;flex:0 0 auto}.mini-item span{color:#c9dce5;line-height:1.55;font-size:14px}
+    .calculator-section{padding:34px 0 50px}.calculator{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;align-items:stretch}.calc-panel,.panel{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(15,25,45,.90),rgba(5,9,20,.97));box-shadow:var(--shadow);padding:30px}.calc-panel h2,.panel h2,.section-title{font-family:var(--serif);font-size:clamp(34px,4.8vw,62px);line-height:.98;text-transform:uppercase;letter-spacing:.06em}.calc-panel p,.section-intro{color:#b9cdd8;font-size:18px;line-height:1.75}.field{margin-top:22px}label{display:block;color:var(--aqua);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}input[type="date"],input[type="text"]{width:100%;border:1px solid rgba(141,248,255,.18);background:#050b16;color:#f3fbff;border-radius:18px;padding:17px 16px;font-size:17px;outline:none;color-scheme:dark}input:focus{border-color:rgba(141,248,255,.55);box-shadow:0 0 0 4px rgba(141,248,255,.07)}.calc-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}.error{display:none;margin-top:14px;color:#ffd4dc;background:rgba(255,104,124,.12);border:1px solid rgba(255,104,124,.26);padding:14px;border-radius:16px}.calc-path{display:none;margin-top:18px;border:1px solid rgba(141,248,255,.10);border-radius:18px;background:rgba(255,255,255,.03);padding:16px}.calc-line{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid rgba(141,248,255,.08);color:var(--muted);line-height:1.5}.calc-line:last-child{border-bottom:0}.calc-line strong{color:#fff}.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.method{padding:18px;border-radius:20px;border:1px solid rgba(141,248,255,.11);background:rgba(255,255,255,.03)}.method b{display:block;font-family:var(--serif);font-size:25px;color:#fff}.method span{display:block;color:#aFC2cc;line-height:1.6;margin-top:8px}.method:nth-child(3){grid-column:1 / -1;background:linear-gradient(90deg,rgba(185,88,223,.14),rgba(49,223,209,.05))}
+    .definition{padding:42px 0}.big-panel{border:1px solid var(--line);border-radius:34px;background:radial-gradient(circle at top right,rgba(185,88,223,.12),transparent 22rem),linear-gradient(180deg,rgba(16,27,49,.70),rgba(5,9,20,.96));padding:42px;box-shadow:var(--shadow)}.definition-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:28px;align-items:start}.definition-copy{display:grid;gap:14px}.definition-copy article{padding:20px;border-radius:22px;border:1px solid rgba(141,248,255,.11);background:rgba(255,255,255,.03)}.definition-copy h3{font-size:12px;color:var(--aqua);letter-spacing:.18em;text-transform:uppercase;font-weight:900}.definition-copy p{margin:10px 0 0;color:#c7dbe5;line-height:1.72}.logion{margin-top:24px;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.25;color:#fff}
+    .triskelion{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.tri-card{position:relative;overflow:hidden;padding:24px;border:1px solid rgba(141,248,255,.12);border-radius:24px;background:rgba(255,255,255,.035)}.tri-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--aqua),var(--violet))}.tri-card b{font-family:var(--serif);font-size:30px;color:#fff}.tri-card small{display:block;color:var(--aqua);font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 12px}.tri-card p{color:#bfd3dd;line-height:1.68;margin:0}
+    .reading{display:none;padding:48px 0 72px}.reading-top{text-align:center;margin-bottom:24px}.result-kicker{color:var(--aqua);font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}.result-title{margin-top:10px;font-family:var(--serif);font-size:clamp(52px,8vw,96px);line-height:.9;text-transform:uppercase}.result-sub{margin-top:12px;color:#cfe1e9;font-family:var(--serif);font-size:28px}.result-piercing{max-width:900px;margin:26px auto 0;font-family:var(--serif);font-size:clamp(30px,4.4vw,56px);line-height:1.12;color:#fff}.pill-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}.pill{border:1px solid rgba(141,248,255,.16);background:rgba(255,255,255,.04);color:#cfe3eb;border-radius:999px;padding:9px 13px;font-size:13px}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:30px 0}.tab{border:1px solid rgba(141,248,255,.18);background:rgba(255,255,255,.035);color:#d8edf5;border-radius:999px;padding:12px 14px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;font-size:12px;cursor:pointer}.tab.active{background:linear-gradient(135deg,var(--cyan),var(--aqua));color:#031116;border-color:rgba(141,248,255,.5)}.tab-panel{display:none}.tab-panel.active{display:block}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.result-card{padding:24px;border:1px solid rgba(141,248,255,.12);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));line-height:1.72}.result-card h3{color:var(--aqua);font-size:12px;text-transform:uppercase;letter-spacing:.18em;font-weight:900;margin-bottom:10px}.result-card p{margin:0;color:#e4f1f6;font-size:17px}.result-card ul{margin:0;padding-left:20px;color:#e4f1f6}.result-card li{margin:8px 0}.wide{grid-column:1/-1}.danger{border-color:rgba(255,104,124,.28);background:linear-gradient(180deg,rgba(105,18,32,.28),rgba(255,255,255,.018))}.good{border-color:rgba(81,232,191,.22);background:linear-gradient(180deg,rgba(18,105,80,.20),rgba(255,255,255,.018))}.advanced-lock{position:relative;overflow:hidden}.advanced-preview.locked{filter:blur(5px);opacity:.52;user-select:none;pointer-events:none}.lock-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,rgba(3,6,17,.20),rgba(3,6,17,.92))}.lock-card{width:min(760px,100%);text-align:center;border:1px solid var(--line);border-radius:28px;background:rgba(5,9,20,.90);box-shadow:var(--shadow);padding:34px}.lock-card h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);text-transform:uppercase;line-height:.95}.lock-card p{color:#c7dbe4;line-height:1.75;font-size:18px}.lock-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+    .cta-section{padding:56px 0 88px}.cta-panel{text-align:center;border:1px solid var(--line);border-radius:36px;background:radial-gradient(circle at 50% 0%,rgba(141,248,255,.12),transparent 24rem),linear-gradient(135deg,rgba(49,223,209,.08),rgba(185,88,223,.12));box-shadow:var(--shadow);padding:52px 28px}.cta-panel h2{font-family:var(--serif);font-size:clamp(42px,6vw,78px);line-height:.95;text-transform:uppercase}.cta-panel p{max-width:760px;margin:18px auto 0;color:#c7dbe5;font-size:19px;line-height:1.75}
+    footer{border-top:1px solid var(--line);padding:34px 0 60px;color:#728692}.footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-grid a{color:#b8cbd5}.hidden{display:none!important}
+    @media(max-width:980px){.desktop-links{display:none}.menu-wrap{display:block}.hero-grid,.calculator,.definition-grid{grid-template-columns:1fr}.proof-row,.triskelion{grid-template-columns:1fr}.method-grid,.result-grid{grid-template-columns:1fr}.wide{grid-column:auto}.diagnostic-card{max-width:620px;margin-inline:auto}}
+    @media(max-width:640px){.wrap{width:min(100% - 24px,1180px)}.nav{height:72px}.brand-mark{width:46px;height:46px;border-radius:16px}.brand-text{font-size:9.5px;letter-spacing:.10em}.menu-panel{position:fixed;left:12px;right:12px;top:78px;width:auto}.hero{padding-top:58px}.hero-actions .btn{width:100%}.proof-row{grid-template-columns:1fr}.calc-panel,.panel,.big-panel{padding:24px}.orb{width:140px;height:140px}.orb span{font-size:74px}.calc-line{display:block}.calc-line span:last-child,.calc-line strong:last-child{display:block;margin-top:4px}.footer-grid{display:grid}}
+
+
+    /* Hero redesign: cleaner first screen, clearer public copy, stronger conversion path */
+    .hero-redesign{padding:96px 0 56px;min-height:calc(100vh - 82px);display:grid;align-items:center}
+    .hero-grid-redesign{grid-template-columns:minmax(0,1.02fr) minmax(420px,.78fr);gap:64px;align-items:center}
+    .hero-copy{max-width:820px}.hero-redesign h1{font-family:var(--serif);font-weight:700;font-size:clamp(58px,7.8vw,118px);line-height:.86;letter-spacing:.012em;text-transform:uppercase;max-width:860px;background:linear-gradient(180deg,#ffffff 0%,#dffcff 36%,var(--aqua) 70%,#aa8fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-redesign .hero-lead{margin:28px 0 0;max-width:720px;font-size:clamp(18px,1.8vw,22px);line-height:1.62;color:#c9dce5}.secondary-lead{margin-top:14px!important;color:#9fb3c0!important}.secondary-lead strong{color:#ffffff;font-weight:800}.hero-redesign .hero-actions{margin-top:34px}.hero-proof{max-width:720px;margin-top:34px}.hero-proof .proof{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));border-color:rgba(141,248,255,.14)}.hero-proof .proof b{font-family:var(--serif);font-size:34px;color:var(--aqua);line-height:1}.hero-proof .proof span{color:#b7cbd5}.hero-diagnostic-panel{padding:0;border-radius:36px;background:radial-gradient(circle at 28% 12%,rgba(141,248,255,.16),transparent 16rem),radial-gradient(circle at 75% 22%,rgba(189,100,231,.16),transparent 18rem),linear-gradient(180deg,rgba(16,27,49,.88),rgba(5,9,20,.98))}.hero-diagnostic-panel:before{opacity:.22}.diagnostic-shell{position:relative;padding:38px;min-height:560px;display:flex;flex-direction:column;justify-content:center}.hero-orb{width:156px;height:156px;margin:0 auto 28px;background:radial-gradient(circle at 50% 32%,rgba(189,100,231,.62),rgba(5,9,20,.98) 66%)}.hero-orb span{font-size:82px}.hero-diagnostic-panel .card-title{font-size:clamp(36px,3.6vw,50px);line-height:.98;max-width:420px;margin:0 auto}.hero-diagnostic-panel .card-sub{max-width:440px;margin:18px auto 28px;font-size:17px;line-height:1.68;color:#aebfcb}.upgraded-mini-list{max-width:470px;margin:0 auto}.upgraded-mini-list .mini-item{padding:15px 16px;background:rgba(255,255,255,.045);border-color:rgba(141,248,255,.13)}.upgraded-mini-list .mini-item span{font-size:14.5px;color:#d4e5ec}.upgraded-mini-list .mini-item strong{color:#ffffff;font-weight:850}.hero-card-line{margin:26px auto 0;max-width:430px;padding-top:20px;border-top:1px solid rgba(141,248,255,.13);font-family:var(--serif);font-size:25px;line-height:1.18;text-align:center;color:#ffffff}
+    @media(max-width:980px){.hero-redesign{min-height:auto;padding:72px 0 42px}.hero-grid-redesign{grid-template-columns:1fr;gap:38px}.hero-copy{text-align:left}.hero-diagnostic-panel{max-width:680px;margin-inline:auto}.diagnostic-shell{min-height:auto;padding:34px 26px}}
+    @media(max-width:640px){.hero-redesign{padding:54px 0 34px}.hero-redesign h1{font-size:clamp(46px,15vw,72px)}.hero-redesign .hero-lead{font-size:17px;line-height:1.6}.hero-proof{grid-template-columns:1fr}.hero-diagnostic-panel .card-title{font-size:34px}.hero-card-line{font-size:22px}}
+  
+
+    /* Header + Hero Refinement — public-facing, cleaner, immediate */
+    .nav-refined{height:86px}.brand-refined{gap:16px}.brand-lockup{display:flex;flex-direction:column;gap:7px}.brand-tagline{font-size:11px;color:#8fb3bf;letter-spacing:.08em;font-weight:750;text-transform:none;white-space:nowrap}.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}.desktop-links{display:none!important}.menu-wrap.refined-menu{display:block}.nav-quick{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(141,248,255,.22);background:linear-gradient(135deg,rgba(62,230,225,.16),rgba(189,100,231,.12));color:#eaffff;font-size:12px;font-weight:950;letter-spacing:.09em;text-transform:uppercase;transition:.2s ease}.nav-quick:hover{transform:translateY(-1px);border-color:rgba(141,248,255,.48);box-shadow:0 14px 34px rgba(62,230,225,.11)}.refined-menu .menu-btn{min-height:46px;padding:0 16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border-color:rgba(141,248,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}.refined-menu .menu-btn:hover{border-color:rgba(141,248,255,.52);transform:translateY(-1px)}.refined-menu .menu-panel{width:min(430px,calc(100vw - 32px));gap:8px;padding:16px;border-radius:26px;border-color:rgba(141,248,255,.22);background:radial-gradient(circle at 20% 0%,rgba(141,248,255,.11),transparent 16rem),linear-gradient(180deg,rgba(9,17,33,.985),rgba(3,6,17,.985));box-shadow:0 34px 110px rgba(0,0,0,.62)}.refined-menu .menu-panel a{display:grid;gap:4px;text-transform:none;letter-spacing:0;border-radius:18px;padding:15px 16px;background:rgba(255,255,255,.038);border-color:rgba(141,248,255,.11)}.refined-menu .menu-panel a strong{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#fff}.refined-menu .menu-panel a span{font-size:13px;line-height:1.35;color:#9fb3bf;font-weight:650}.refined-menu .menu-panel a:hover,.refined-menu .menu-panel a.active{color:#031116;background:linear-gradient(135deg,rgba(62,230,225,.95),rgba(141,248,255,.86));border-color:rgba(141,248,255,.55);transform:translateX(2px)}.refined-menu .menu-panel a:hover strong,.refined-menu .menu-panel a:hover span,.refined-menu .menu-panel a.active strong,.refined-menu .menu-panel a.active span{color:#031116}.refined-menu .menu-panel .menu-support{background:linear-gradient(135deg,rgba(189,100,231,.20),rgba(62,230,225,.075));border-color:rgba(189,100,231,.30)}
+    .hero-refined{padding:86px 0 62px;min-height:calc(100vh - 86px);position:relative}.hero-refined:before{content:"";position:absolute;inset:18px auto auto 48%;width:42vw;height:42vw;max-width:620px;max-height:620px;border-radius:50%;background:radial-gradient(circle,rgba(141,248,255,.11),transparent 66%);filter:blur(10px);pointer-events:none}.hero-grid-refined{position:relative;grid-template-columns:minmax(0,1.02fr) minmax(390px,.82fr);gap:58px}.hero-refined .eyebrow{letter-spacing:.18em;color:#9afaff}.hero-refined h1{font-size:clamp(52px,7.25vw,106px);line-height:.91;letter-spacing:.004em;max-width:860px}.hero-refined .hero-lead{max-width:730px;font-size:clamp(18px,1.55vw,21px);line-height:1.66;color:#d0e3ea}.hero-refined .secondary-lead{max-width:700px;color:#a9bfca!important}.hero-actions-refined{align-items:center}.hero-refined .btn{min-height:54px;border-radius:17px;padding-inline:22px}.hero-refined .btn.secondary{background:rgba(255,255,255,.035)}.hero-refined .hero-proof{grid-template-columns:repeat(3,minmax(0,1fr));max-width:740px}.hero-refined .hero-proof .proof{position:relative;overflow:hidden;min-height:96px}.hero-refined .hero-proof .proof:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--aqua),transparent)}.hero-refined .hero-proof .proof b{font-size:31px}.hero-diagnostic-panel{isolation:isolate}.preview-badge{width:max-content;margin:0 auto 22px;padding:8px 12px;border:1px solid rgba(141,248,255,.20);border-radius:999px;background:rgba(141,248,255,.07);color:#9afaff;font-size:11px;font-weight:950;letter-spacing:.15em;text-transform:uppercase}.hero-card-line{color:#f6fdff}.hero-card-line:after{content:"";display:block;width:86px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--aqua),transparent)}
+    @media(max-width:980px){.nav-quick{display:none}.brand-tagline{display:none}.hero-grid-refined{grid-template-columns:1fr}.hero-refined:before{inset:auto -120px 120px auto;width:520px;height:520px}.hero-refined .hero-proof{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:640px){.nav-refined{height:74px}.brand-refined{gap:10px}.brand-text{font-size:9px}.refined-menu .menu-btn span:last-child{display:none}.refined-menu .menu-btn{width:48px;padding:0;place-content:center}.hero-refined{padding:46px 0 34px;min-height:auto}.hero-refined h1{font-size:clamp(42px,13.5vw,68px);line-height:.94}.hero-actions-refined .btn{width:100%}.hero-refined .hero-proof{grid-template-columns:1fr}.diagnostic-shell{padding:30px 20px}.preview-badge{font-size:10px}.refined-menu .menu-panel{position:fixed;top:78px;left:12px;right:12px;width:auto}.brand-mark{width:44px;height:44px}}
+
+
+
+    /* Gateway landing screen — replaces the split hero with one integrated diagnostic threshold */
+    .hero-gateway{position:relative;min-height:calc(100vh - 86px);padding:72px 0 58px;display:grid;align-items:center;overflow:hidden}
+    .hero-gateway:before{content:"";position:absolute;left:50%;top:46%;width:min(980px,92vw);height:min(980px,92vw);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at center,rgba(141,248,255,.13),transparent 34%),radial-gradient(circle at center,rgba(189,100,231,.10),transparent 52%),conic-gradient(from 180deg,transparent,rgba(141,248,255,.12),transparent,rgba(189,100,231,.14),transparent);filter:blur(4px);opacity:.85;pointer-events:none}
+    .hero-gateway:after{content:"";position:absolute;left:50%;top:47%;width:min(720px,82vw);height:min(720px,82vw);transform:translate(-50%,-50%);border:1px solid rgba(141,248,255,.10);border-radius:50%;box-shadow:0 0 0 72px rgba(141,248,255,.018),0 0 0 144px rgba(189,100,231,.012);pointer-events:none}
+    .gateway-inner{position:relative;z-index:1;text-align:center;max-width:1050px;margin-inline:auto}
+    .gateway-kicker{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;padding:9px 14px;border:1px solid rgba(141,248,255,.18);border-radius:999px;background:rgba(255,255,255,.035);color:#9afaff;font-size:11px;font-weight:950;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 18px 54px rgba(0,0,0,.18)}
+    .gateway-kicker:before,.gateway-kicker:after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--aqua))}.gateway-kicker:after{background:linear-gradient(90deg,var(--aqua),transparent)}
+    .gateway-title{font-family:var(--serif);font-weight:700;font-size:clamp(54px,8.7vw,124px);line-height:.86;letter-spacing:.006em;text-transform:uppercase;margin:0 auto;max-width:980px;background:linear-gradient(180deg,#ffffff 0%,#e8fdff 34%,var(--aqua) 66%,#b987ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+    .gateway-subtitle{margin:26px auto 0;max-width:780px;color:#c7dce5;font-size:clamp(18px,1.7vw,22px);line-height:1.62;text-wrap:balance}.gateway-subtitle strong{color:#fff;font-weight:850}
+    .gateway-console{width:min(860px,100%);margin:38px auto 0;padding:18px;border:1px solid rgba(141,248,255,.18);border-radius:34px;background:linear-gradient(135deg,rgba(141,248,255,.08),rgba(189,100,231,.08));box-shadow:0 30px 110px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08)}
+    .gateway-console-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end;padding:18px;border:1px solid rgba(255,255,255,.075);border-radius:25px;background:linear-gradient(180deg,rgba(4,10,23,.88),rgba(6,12,26,.97))}
+    .gateway-field{text-align:left;margin:0}.gateway-field label{margin-bottom:9px;color:#9afaff}.gateway-field input[type="date"]{height:58px;border-radius:17px;font-size:18px;background:#040a15;border-color:rgba(141,248,255,.24)}
+    .gateway-console .btn{height:58px;min-width:240px;border-radius:17px}.gateway-note{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto 0;color:#8fa5b2;font-size:13px;line-height:1.45}.gateway-note span{display:inline-flex;align-items:center;gap:8px}.gateway-note span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 14px rgba(141,248,255,.55)}
+    .hero-gateway .error{max-width:820px;margin:14px auto 0;text-align:left}.hero-gateway .calc-path{max-width:820px;margin:14px auto 0;text-align:left;background:rgba(3,6,17,.78)}
+    .gateway-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(860px,100%);margin:26px auto 0}.gateway-step{position:relative;overflow:hidden;padding:17px 18px;border:1px solid rgba(141,248,255,.12);border-radius:20px;background:rgba(255,255,255,.034);text-align:left}.gateway-step:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--aqua),transparent)}.gateway-step b{display:block;font-family:var(--serif);font-size:31px;line-height:1;color:#8df8ff}.gateway-step span{display:block;margin-top:7px;color:#bdd0d9;font-size:13px;line-height:1.45;font-weight:750}.gateway-line{margin:30px auto 0;font-family:var(--serif);font-size:clamp(24px,3vw,38px);line-height:1.18;color:#fff;text-wrap:balance}.gateway-line em{font-style:normal;color:var(--aqua)}
+    .method-band{padding:26px 0 46px}.method-band-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.method-band-card{border:1px solid rgba(141,248,255,.12);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));padding:22px}.method-band-card small{display:block;color:var(--aqua);font-size:11px;font-weight:950;letter-spacing:.18em;text-transform:uppercase}.method-band-card b{display:block;margin-top:8px;font-family:var(--serif);font-size:30px;color:#fff}.method-band-card p{margin:8px 0 0;color:#b9cdd8;line-height:1.62}
+    @media(max-width:760px){.hero-gateway{padding:48px 0 38px;min-height:auto}.gateway-console-inner{grid-template-columns:1fr}.gateway-console .btn{width:100%;min-width:0}.gateway-steps,.method-band-grid{grid-template-columns:1fr}.gateway-kicker{letter-spacing:.12em}.gateway-kicker:before,.gateway-kicker:after{display:none}.gateway-title{font-size:clamp(44px,13vw,72px)}.gateway-subtitle{font-size:17px}.gateway-console{padding:12px;border-radius:26px}.gateway-console-inner{padding:14px;border-radius:20px}}
+
+    /* ===== Global Typography Correction ===== */
+
+html,
+body,
+p,
+span,
+div,
+article,
+section,
+li,
+a,
+button,
+label,
+input,
+small,
+strong,
+b,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-style: normal !important;
+}
+
+/* Keep serif elegance without italics */
+.serif,
+.hero h1,
+.hero-redesign h1,
+.hero-refined h1,
+.gateway-title,
+.section-title,
+.result-title,
+.result-piercing,
+.card-title,
+.lock-card h2,
+.cta-panel h2,
+.method-band-card b,
+.tri-card b,
+.atlas-card b,
+.logion,
+.hero-card-line,
+.result-sub {
+  font-style: normal !important;
+  font-variant-ligatures: common-ligatures;
+}
+
+/* Remove browser default italic behavior */
+em,
+i {
+  font-style: normal;
+}
+
+/* Optional: preserve emphasis through weight/color instead */
+em {
+  color: var(--aqua);
+  font-weight: 700;
+}
+
+/* Improve readability globally */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cleaner paragraph rhythm */
+p {
+  line-height: 1.72;
+}
+
+/* Refined heading appearance */
+h1,
+h2,
+h3 {
+  letter-spacing: 0.01em;
+}
+    
+
+    /* =========================================================
+       ABOUT-PAA TRANSPLANTED SECTION STYLES
+       Restores styling for the About/PAA sections now placed on index.html.
+       ========================================================= */
+
+    .section-head {
+      max-width:820px;
+      margin-bottom:26px;
+    }
+
+    .section-kicker {
+      color:var(--aqua);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:.76rem;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    .lead {
+      color:var(--muted);
+      font-size:clamp(1.08rem,2vw,1.28rem);
+      line-height:1.7;
+      margin-top:16px;
+    }
+
+    .card {
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(16,25,45,.92),rgba(6,10,20,.98));
+      box-shadow:var(--shadow);
+    }
+
+    .content-card,
+    .text-panel {
+      padding:clamp(26px,5vw,44px);
+    }
+
+    .content-card p,
+    .text-panel p {
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:1.08rem;
+      line-height:1.72;
+    }
+
+    .content-card p:last-child,
+    .text-panel p:last-child {
+      margin-bottom:0;
+    }
+
+    .content-card strong,
+    .text-panel strong {
+      color:var(--ink);
+      font-weight:750;
+    }
+
+    .divider-line {
+      height:1px;
+      margin:28px 0;
+      background:linear-gradient(90deg,transparent,rgba(141,248,255,.35),rgba(185,88,223,.35),transparent);
+    }
+
+    #core-claim,
+    #structural-cycle,
+    #domains {
+      padding:44px 0;
+    }
+
+    #core-claim h2,
+    #structural-cycle h2,
+    #domains h2,
+    .cta h2 {
+      font-family:var(--serif);
+      font-size:clamp(2rem,4vw,3.2rem);
+      line-height:1.02;
+      letter-spacing:.01em;
+      font-weight:700;
+      text-transform:none;
+    }
+
+    .cycle-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+
+    .phase {
+      padding:24px;
+      border-radius:22px;
+      border:1px solid rgba(141,248,255,.14);
+      background:rgba(255,255,255,.035);
+      min-height:164px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .phase::after {
+      content:"";
+      position:absolute;
+      width:120px;
+      height:120px;
+      right:-60px;
+      top:-60px;
+      border-radius:50%;
+      background:rgba(141,248,255,.06);
+    }
+
+    .phase-number {
+      position:relative;
+      z-index:1;
+      font-size:2.15rem;
+      line-height:1;
+      font-weight:900;
+      color:var(--aqua);
+      letter-spacing:-.05em;
+    }
+
+    .phase-title {
+      position:relative;
+      z-index:1;
+      margin-top:13px;
+      color:var(--ink);
+      font-size:1.1rem;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+
+    .phase-text {
+      position:relative;
+      z-index:1;
+      margin-top:8px;
+      color:var(--muted);
+      font-size:.96rem;
+      line-height:1.6;
+    }
+
+    .phase.eleven {
+      grid-column:span 3;
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:22px;
+      align-items:center;
+      min-height:unset;
+      border-color:rgba(185,88,223,.36);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(185,88,223,.13), transparent 20rem),
+        rgba(255,255,255,.04);
+    }
+
+    .phase.eleven .phase-number {
+      color:var(--violet);
+      font-size:3.2rem;
+    }
+
+    .domain-grid {
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:16px;
+    }
+
+    .domain {
+      padding:22px;
+      border-radius:22px;
+      border:1px solid rgba(141,248,255,.14);
+      background:rgba(255,255,255,.035);
+    }
+
+    .domain-title {
+      color:var(--ink);
+      font-weight:900;
+      display:block;
+      margin-bottom:8px;
+      line-height:1.25;
+    }
+
+    .domain-text {
+      color:var(--muted);
+      font-size:.96rem;
+      line-height:1.6;
+    }
+
+    .button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 20px;
+      border-radius:18px;
+      font-family:var(--sans);
+      font-size:14px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .button:hover { transform:translateY(-2px); }
+
+    .button.primary {
+      background:linear-gradient(135deg,var(--cyan),var(--aqua));
+      color:#031116;
+      box-shadow:0 14px 40px rgba(49,223,209,.18);
+    }
+
+    .button.secondary {
+      background:transparent;
+      color:var(--aqua);
+      border:1px solid rgba(141,248,255,.28);
+      box-shadow:none;
+    }
+
+    .cta {
+      padding:clamp(30px,5vw,46px);
+      text-align:center;
+      background:
+        linear-gradient(135deg,rgba(49,223,209,.11),rgba(185,88,223,.11)),
+        rgba(255,255,255,.035);
+    }
+
+    .cta p {
+      max-width:680px;
+      margin:18px auto 0;
+      color:var(--muted);
+      font-size:1.08rem;
+      line-height:1.72;
+    }
+
+    @media(max-width:900px){
+      .cycle-grid,
+      .domain-grid {
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .phase.eleven {
+        grid-column:span 2;
+      }
+    }
+
+    @media(max-width:620px){
+      .cycle-grid,
+      .domain-grid {
+        grid-template-columns:1fr;
+      }
+
+      .phase.eleven {
+        grid-column:span 1;
+        grid-template-columns:1fr;
+      }
+
+      .hero-actions .button {
+        width:100%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav nav-refined">
+    <a class="brand brand-refined" href="index.html" aria-label="PAA home">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="tetractys">
+          <span class="tetra-row"><span class="dot"></span></span>
+          <span class="tetra-row"><span class="dot"></span><span class="dot"></span></span>
+          <span class="tetra-row"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+          <span class="tetra-row"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+        </span>
+      </span>
+      <span class="brand-lockup">
+        <span class="brand-text"><span>Pythagorean</span><span>Arithmosophic</span><span>Anamnesis</span></span>
+       </span>
+    </a>
+
+    <div class="header-actions">
+      <div class="menu-wrap refined-menu" data-menu>
+        <button class="menu-btn" data-menu-button type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Menu</span>
+        </button>
+        <nav class="menu-panel" aria-label="Primary navigation">
+          <div class="menu-kicker">PAA Navigation</div>
+          <a class="active" href="index.html"><strong>Home</strong><span>Birth Root Glyph reading</span></a>
+          <a href="aboutpaa.html"><strong>What Is PAA?</strong><span>The method, claim, and public explanation</span></a>
+          <a href="geometry.html"><strong>Geometry</strong><span>Number, form, and structural meaning</span></a>
+          <a href="relationships.html"><strong>Relationships</strong><span>Compare patterns across people and bonds</span></a>
+          <a class="menu-support" href="donate.html"><strong>Support PAA</strong><span>Help build the work</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="diagnostic" class="hero-gateway wrap">
+    <div class="gateway-inner">
+      <div class="gateway-kicker">Structural Pattern Diagnostics</div>
+      <h1 class="gateway-title">Your life runs on a pattern.</h1> <h2>Discover yours with PAA.</h2>
+       <div class="gateway-console" aria-label="Birth Root Glyph diagnostic input">
+        <div class="gateway-console-inner">
+          <div class="field gateway-field">
+            <label for="fullName">Full name at birth</label>
+            <input id="fullName" type="text" autocomplete="name" placeholder="First Middle Last" />
+          </div>
+          <div class="field gateway-field">
+            <label for="birthdate">Enter birthdate</label>
+            <input id="birthdate" type="date" />
+          </div>
+          <button id="revealBtn" class="btn" type="button">Reveal My Birth Root</button>
+        </div>
+        <div id="errorBox" class="error"></div>
+        <div id="calcPath" class="calc-path"></div>
+      </div>
+     </div>
+  </section>
+
+
+  <section id="reading" class="reading wrap" aria-live="polite">
+    <div class="reading-top">
+      <div class="result-kicker">Birth Root Glyph</div>
+      <h2 class="result-title"><span id="glyphNumber">—</span> · <span id="glyphName">Awaiting Date</span></h2>
+      <div id="glyphSubtitle" class="result-sub"></div>
+      <div id="glyphPlanet" class="pill-row"></div>
+      <p id="piercing" class="result-piercing"></p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Glyph reading sections">
+      <button class="tab active" type="button" data-tab="overview">Overview</button>
+      <button class="tab" type="button" data-tab="pressure">Pressure</button>
+      <button class="tab" type="button" data-tab="eieia">EIEIA</button>
+      <button class="tab" type="button" data-tab="refinement">Refinement</button>
+      <button class="tab" type="button" data-tab="advanced">Advanced</button>
+    </div>
+
+    <div id="tab-overview" class="tab-panel active">
+      <div class="result-grid">
+        <article class="result-card">
+          <h3>Archetype</h3>
+          <p><strong id="archetypeValue"></strong></p>
+          <p id="archetypeMeaning"></p>
+        </article>
+        <article class="result-card">
+          <h3>Role</h3>
+          <p><strong id="roleValue"></strong></p>
+          <p id="roleMeaning"></p>
+        </article>
+        <article class="result-card">
+          <h3>Form</h3>
+          <p><strong id="formValue"></strong></p>
+          <p id="formMeaning"></p>
+        </article>
+        <article class="result-card">
+          <h3>Direction</h3>
+          <p><strong id="directionValue"></strong></p>
+          <p id="directionMeaning"></p>
+        </article>
+        <article class="result-card wide">
+          <h3>Core Reading</h3>
+          <p id="archetypeText"></p>
+        </article>
+        <article class="result-card good wide">
+          <h3>Wisdom</h3>
+          <p id="wisdom"></p>
+        </article>
+      </div>
+    </div>
+
+    <div id="tab-pressure" class="tab-panel">
+      <div class="result-grid">
+        <article class="result-card">
+          <h3>How It Emerges Under Pressure</h3>
+          <ul id="emergesList"></ul>
+        </article>
+        <article class="result-card danger">
+          <h3>Where It Strains</h3>
+          <ul id="breaksList"></ul>
+        </article>
+        <article class="result-card wide">
+          <h3>Trigger Pattern</h3>
+          <p id="trigger"></p>
+        </article>
+        <article class="result-card danger wide">
+          <h3>Distortion</h3>
+          <p id="distorted"></p>
+        </article>
+      </div>
+    </div>
+
+    <div id="tab-eieia" class="tab-panel">
+      <div class="result-grid">
+        <article class="result-card"><h3>Essence</h3><p id="essence"></p></article>
+        <article class="result-card"><h3>Impulse</h3><p id="impulse"></p></article>
+        <article class="result-card"><h3>Energy</h3><p id="energy"></p></article>
+        <article class="result-card"><h3>Intelligence</h3><p id="intelligence"></p></article>
+        <article class="result-card wide"><h3>Action</h3><p id="action"></p></article>
+      </div>
+    </div>
+
+    <div id="tab-refinement" class="tab-panel">
+      <div class="result-grid">
+        <article class="result-card"><h3>Relational Expression</h3><p id="relational"></p></article>
+        <article class="result-card good"><h3>Coherent Expression</h3><p id="coherent"></p></article>
+        <article class="result-card"><h3>Reliable In</h3><p id="reliable"></p></article>
+        <article class="result-card"><h3>Awareness Practice</h3><p id="awareness"></p></article>
+        <article class="result-card"><h3>Constraint</h3><p id="constraint"></p></article>
+        <article class="result-card"><h3>Feedback Question</h3><p id="feedback"></p></article>
+        <article class="result-card wide"><h3>Cost of Refinement</h3><p id="cost"></p></article>
+        <article class="result-card good wide"><h3>Reflection Test</h3><p id="testLine"></p></article>
+      </div>
+    </div>
+
+    <div id="tab-advanced" class="tab-panel">
+      <div class="advanced-lock">
+        <div id="advancedPreview" class="advanced-preview locked">
+          <div id="advancedReadingOutput" class="result-grid">
+            <article class="result-card wide"><h3>Advanced Glyph Engine</h3><p>Your generated reading will appear here after payment verification.</p></article>
+          </div>
+        </div>
+        <div id="lockOverlay" class="lock-overlay">
+          <div class="lock-card">
+            <h2>Advanced Reading Locked</h2>
+            <p>The public Birth Root is visible above. Purchase the advanced reading to generate your Birth Root → Full Name Glyph interpretation.</p>
+            <div class="lock-actions">
+              <button id="purchaseReading" class="btn purple" type="button">Unlock Advanced Reading</button>
+              <a class="btn secondary" href="donate.html">Support the Work</a>
+            </div>
+            <p id="advancedStatus" class="gateway-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="method-band wrap">
+    <div class="method-band-grid">
+      <article class="method-band-card"><small>Structure</small><b>What repeats</b><p>The reading names the pattern that tends to organize action, perception, and response across situations.</p></article>
+      <article class="method-band-card"><small>Pressure</small><b>What reveals</b><p>Stress exposes the structure more clearly than preference. PAA reads what appears when comfort is removed.</p></article>
+      <article class="method-band-card"><small>Practice</small><b>What corrects</b><p>A reading matters only when it becomes usable: clearer choices, better restraint, and conscious refinement.</p></article>
+    </div>
+  </section>
+
+  <section class="definition wrap">
+    <div class="big-panel">
+      <div class="definition-grid">
+        <div><h2 class="section-title">The public claim.</h2><p class="section-intro">PAA translates number into usable self-knowledge. The system is designed for people who want clear language for recurring patterns: founders, artists, couples, teachers, teams, seekers, skeptics, and anyone looking for insight that can become practice.</p><div class="logion">Your life has recurring patterns. This helps you see them clearly.</div></div>
+        <div class="definition-copy">
+          <article><h3>Pythagorean</h3><p>Number as structure. Relation, proportion, sequence, tension, and form.</p></article>
+          <article><h3>Arithmosophic</h3><p>Number as wisdom. Not arithmetic alone, but the qualitative patterns encoded by number.</p></article>
+          <article><h3>Anamnesis</h3><p>Remembrance. The moment a person sees a pattern already active in life and can begin working with it consciously.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="structural-cycle">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">I. The Structural Cycle</div>
+          <h2>Every complex process can be read through recurring states.</h2>
+          <p class="lead">The sequence is not a rigid clock. It is a diagnostic lens for observing how systems develop, stabilize, break, and renew.</p>
+        </div>
+
+        <div class="cycle-grid">
+          <article class="phase"><div class="phase-number">1</div><div class="phase-title">Emergence</div><div class="phase-text">The first impulse. The beginning. The assertion of being.</div></article>
+          <article class="phase"><div class="phase-number">2</div><div class="phase-title">Polarity</div><div class="phase-text">Tension, relation, opposition, reflection, and dependence.</div></article>
+          <article class="phase"><div class="phase-number">3</div><div class="phase-title">Pattern</div><div class="phase-text">Expression, movement, communication, and relational form.</div></article>
+          <article class="phase"><div class="phase-number">4</div><div class="phase-title">Structure</div><div class="phase-text">Stabilization, boundary, discipline, and foundation.</div></article>
+          <article class="phase"><div class="phase-number">5</div><div class="phase-title">Variation</div><div class="phase-text">Experimentation, adaptation, disruption, and motion.</div></article>
+          <article class="phase"><div class="phase-number">6</div><div class="phase-title">Integration</div><div class="phase-text">Harmony, responsibility, restoration, and relational coherence.</div></article>
+          <article class="phase"><div class="phase-number">7</div><div class="phase-title">Threshold</div><div class="phase-text">Crisis, rupture, discernment, initiation, and severance.</div></article>
+          <article class="phase"><div class="phase-number">8</div><div class="phase-title">Expansion</div><div class="phase-text">Power, force, consequence, amplification, and material command.</div></article>
+          <article class="phase"><div class="phase-number">9</div><div class="phase-title">Completion</div><div class="phase-text">Exhaustion, fulfillment, culmination, and release.</div></article>
+          <article class="phase eleven"><div class="phase-number">11</div><div><div class="phase-title">Recursive Emergence</div><div class="phase-text">The completed cycle becomes conscious of itself and begins again at a higher order.</div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="domains">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">II. Where the Pattern Appears</div>
+          <h2>The same structural grammar can be applied across domains.</h2>
+        </div>
+
+        <div class="domain-grid">
+          <article class="domain"><div class="domain-title">Individual Life</div><div class="domain-text">Birth, identity formation, experimentation, maturity, crisis, and renewal.</div></article>
+          <article class="domain"><div class="domain-title">Organizations</div><div class="domain-text">Founding, internal tension, process formation, innovation, fracture, and reform.</div></article>
+          <article class="domain"><div class="domain-title">Civilizations</div><div class="domain-text">Emergence, consolidation, expansion, decadence, collapse, and transformation.</div></article>
+          <article class="domain"><div class="domain-title">Ideas</div><div class="domain-text">Discovery, debate, formalization, orthodoxy, rebellion, and synthesis.</div></article>
+          <article class="domain"><div class="domain-title">Biology</div><div class="domain-text">Variation, selection, stabilization, mutation, extinction, and emergence.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="card cta">
+          <h2>Begin with the Birth Root Glyph.</h2>
+          <p>The Birth Root Glyph is the first diagnostic entry point into PAA: a structural reading of what tends to hold, what tends to challenge, and what must be brought into conscious alignment.</p>
+          <div class="hero-actions" style="justify-content:center;">
+            <a href="index.html#diagnostic" class="button primary">Reveal Your Birth Root Glyph</a>
+            <a href="donate.html" class="button secondary">Support the Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+<footer>
+  <div class="wrap footer-grid">
+    <span>© 2026 Pythagorean Arithmosophic Anamnesis LLC</span>
+    <span><a href="contact.html">Contact</a></span>
+  </div>
+</footer>
+<script>
+  const menuWrap = document.querySelector('[data-menu]');
+  const menuBtn = document.querySelector('[data-menu-button]');
+  function setMenu(open){ if(!menuWrap||!menuBtn)return; menuWrap.classList.toggle('open',open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  menuBtn?.addEventListener('click', e => { e.stopPropagation(); setMenu(!menuWrap.classList.contains('open')); });
+  document.addEventListener('click', e => { if(menuWrap && !menuWrap.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
+
+const glyphs = {
+  "1": {
+    "name": "The Monad",
+    "title": "The Originator",
+    "planet": "Sun — Apollo",
+    "archetype": "The Initiator",
+    "role": "The Pioneer / The Sovereign Individual",
+    "form": "The Point",
+    "direction": "Outward from center into manifestation",
+    "archetypeMeaning": "This is the prime movement of will: the part of the structure that begins, asserts, chooses, and risks standing alone. It reveals how identity forms when no outside permission is given.",
+    "roleMeaning": "The Pioneer cuts the first path; the Sovereign Individual is invited to learn to lead without requiring every space to become a throne. This role carries initiative, decision, and the burden of first motion.",
+    "formMeaning": "The Point is pure origin before extension. It teaches concentration, singularity, seed-force, and the hidden learning edge of reducing the whole world to one private center.",
+    "directionMeaning": "This current moves outward from the center into manifestation. It presses essence into action, but is invited to learn that projection without reception becomes isolation.",
+    "piercing": "Your gift is initiative: learning to begin with confidence while still staying open to support.",
+    "archetypeText": "The Monad is the first incision in the undifferentiated field: will becoming direction. Where 1 appears, something begins before permission is granted. This structure does not wait for consensus to discover whether it exists. It acts, and by acting, creates the road others later call obvious.",
+    "wisdom": "The refined 1 begins with courage and leads without needing every moment to become a test of worth.",
+    "pressure": [
+      "Decision compresses into a single center: I will decide.",
+      "Delay becomes intolerable because hesitation feels like decay.",
+      "You move first, then justify the movement afterward.",
+      "Resistance intensifies assertion: push, clarify, command, override.",
+      "Complexity is reduced into go or do not go."
+    ],
+    "strain": [
+      "Equal collaboration with no acknowledged decision-maker.",
+      "Long indecision disguised as patience.",
+      "Being dependent on others for direction or permission.",
+      "Diffuse ownership where no one carries consequence.",
+      "Watching action become trapped in discussion."
+    ],
+    "eieia": {
+      "essence": "Pure origination: the point before the line, the first pressure of being.",
+      "impulse": "To begin, declare, separate, and project will into form.",
+      "energy": "Solar, linear, penetrating. It moves like a spear thrown from the center.",
+      "intelligence": "Sees openings, vacuums, and unclaimed territory before others name them.",
+      "action": "To initiate the first act that makes all subsequent acts possible."
+    },
+    "trigger": "This pattern may feel strained by dependency, unclear authority, loss of autonomy, or environments where initiative is not welcomed.",
+    "distorted": "When unbalanced, the 1 may become overly self-reliant, impatient with slower processes, resistant to feedback, or pressured to prove itself through control.",
+    "relational": "In relationship, the 1 often brings direction, protection, and momentum. Its growth is learning that receiving, collaborating, and being influenced can strengthen sovereignty rather than diminish it.",
+    "coherent": "Decisive leadership that opens a path without invitationing worship from those who walk it.",
+    "reliable": "First moves, crisis-direction, self-starting effort, uncharted territory, and situations requiring courage before certainty.",
+    "awareness": "Notice when independence starts to feel like the only safe option.",
+    "constraint": "Practice shared leadership. Let another person lead sometimes, and observe what support becomes possible.",
+    "feedback": "Ask: Am I creating movement because the moment needs it, or because stillness makes me uneasy?",
+    "cost": "Refinement protects the 1 from carrying everything alone and mistaking isolation for strength.",
+    "test": "Reflection prompt: Where could I invite support without losing my own center?"
+  },
+  "2": {
+    "name": "The Dyad",
+    "title": "The Mirror",
+    "planet": "Moon — Artemis",
+    "archetype": "The Relational Witness",
+    "role": "The Harmonizer / The Emotional Barometer",
+    "form": "The Line",
+    "direction": "Horizontal attunement across relationship",
+    "archetypeMeaning": "This is the principle of relational perception: the structure that detects tone, bond, distance, atmosphere, and the invisible condition between self and other.",
+    "roleMeaning": "The Harmonizer senses imbalance before others can name it; the Emotional Barometer registers shifts in the field. This role carries sensitivity, mediation, and the learning edge of self-erasure.",
+    "formMeaning": "The Line is the first extension from unity into relationship. It teaches polarity, contact, opposition, reflection, and the tension created when one becomes two.",
+    "directionMeaning": "This current moves horizontally across relationship. It seeks attunement between beings, but is invited to learn that harmony without truth eventually becomes resentment.",
+    "piercing": "Your gift is attunement: learning to honor the bond without disappearing inside it.",
+    "archetypeText": "The Dyad is the first division that preserves relation. It is the One discovering itself through the Other. Where 2 appears, the field is read through tone, tension, proximity, absence, and response. This structure detects the bond before it names the self inside the bond.",
+    "wisdom": "Harmony becomes mature when it includes honesty. Peace is strongest when the self remains present.",
+    "pressure": [
+      "Attention moves immediately toward the state of the bond.",
+      "You mirror emotional temperature before stating your own position.",
+      "Conflict activates repair, softening, mediation, or withdrawal.",
+      "You defer action when directness might threaten connection.",
+      "You track subtle changes in tone, timing, silence, and attention."
+    ],
+    "strain": [
+      "Cold unilateral decision-making without relational accounting.",
+      "Conflict with no path toward repair.",
+      "Emotional opacity in people you depend on.",
+      "Mechanical environments where feeling is treated as noise.",
+      "Being pressured to act without considering interpersonal consequence."
+    ],
+    "eieia": {
+      "essence": "Relational awareness: reality known through reflection, contrast, and response.",
+      "impulse": "To connect, harmonize, translate tension, and preserve the bond.",
+      "energy": "Lunar, receptive, fluid. It takes the shape of what it touches.",
+      "intelligence": "Reads tone, feedback, unsaid feeling, and the hidden condition of relationship.",
+      "action": "To reveal the field through response rather than declaration."
+    },
+    "trigger": "This pattern may feel strained by rejection, emotional distance, relational ambiguity, or conflict with no clear path toward repair.",
+    "distorted": "When unbalanced, the 2 may over-adapt, delay honesty, absorb too much emotional atmosphere, or confuse keeping peace with staying connected.",
+    "relational": "In relationship, the 2 often senses subtle changes before they are spoken. Its growth is learning to name its own needs directly, not only the needs of the bond.",
+    "coherent": "Attunement with boundaries: empathy without self-erasure, softness without concealment.",
+    "reliable": "Emotional reading, mediation, relational continuity, conflict softening, and sensing misalignment before it becomes visible.",
+    "awareness": "Notice when another person’s mood begins to determine your entire inner state.",
+    "constraint": "State your own position before adapting to the other person’s position.",
+    "feedback": "Ask: Am I being gentle and clear, or gentle instead of clear?",
+    "cost": "Refinement protects the 2 from becoming only a reflection of others while losing contact with its own center.",
+    "test": "Reflection prompt: What do I want, before I adjust to what someone else needs?"
+  },
+  "3": {
+    "name": "The Triad",
+    "title": "The Signal",
+    "planet": "Jupiter — Hermes",
+    "archetype": "The Expressor",
+    "role": "The Storyteller / The Creative Catalyst",
+    "form": "The Triangle",
+    "direction": "Expansive synthesis toward audience and resonance",
+    "archetypeMeaning": "This is the principle of expression and synthesis: the structure that turns inner movement into language, image, story, humor, symbol, and communicable pattern.",
+    "roleMeaning": "The Storyteller gives form to experience; the Creative Catalyst introduces the third option when a field is trapped in sterile duality. This role carries charm, translation, and the learning edge of performance replacing embodiment.",
+    "formMeaning": "The Triangle is the first stable plane: two invites reconciled by a third. It teaches mediation, pattern, articulation, and the birth of meaning from tension.",
+    "directionMeaning": "This current expands toward audience and resonance. It seeks contact through expression, but is invited to learn that being heard is not the same as being true.",
+    "piercing": "Your gift is expression: learning to let your words, creativity, and presence reveal what is true.",
+    "archetypeText": "The Triad is synthesis: the third form born when opposition becomes communicable. Where 3 appears, pressure seeks language, image, gesture, humor, pattern, or performance. This structure turns inner weather into signal and makes the invisible socially transmissible.",
+    "wisdom": "Expression is most powerful when it clarifies reality and gives form to what others could not yet say.",
+    "pressure": [
+      "You generate options, language, metaphors, and reframes.",
+      "Tension is converted into speech, humor, image, or output.",
+      "Binary deadlock is escaped by inventing a third path.",
+      "You seek response because response verifies the signal landed.",
+      "Motion is maintained through creative recombination."
+    ],
+    "strain": [
+      "Static, single-path thinking with no room for reinterpretation.",
+      "Silence invitationed when expression is necessary.",
+      "Pure obedience without symbolic participation.",
+      "Emotional pressure with no creative outlet.",
+      "Long-term suppression of voice, image, movement, or play."
+    ],
+    "eieia": {
+      "essence": "Creative synthesis: the principle by which tension becomes form.",
+      "impulse": "To express, translate, charm, reveal, and make inner experience visible.",
+      "energy": "Radiant, verbal, mercurial-warm: quickening whatever it contacts.",
+      "intelligence": "Perceives narrative openings, combinations, mood, audience, and unspoken potential.",
+      "action": "To transform pressure into communicable pattern."
+    },
+    "trigger": "This pattern may feel strained by being ignored, silenced, unseen, creatively blocked, or unable to communicate what is alive inside.",
+    "distorted": "When unbalanced, the 3 may over-perform, scatter attention, chase response, or use charm and creativity to avoid deeper embodiment.",
+    "relational": "In relationship, the 3 brings brightness, humor, language, and possibility. Its growth is letting expression become genuine contact rather than a beautiful way to avoid vulnerability.",
+    "coherent": "Precise communication, joyful intelligence, symbolic clarity, and expression rooted in lived truth.",
+    "reliable": "Inspiration, reframing, teaching, storytelling, creative problem-solving, and lifting the field when morale collapses.",
+    "awareness": "Notice when speaking, joking, creating, or explaining becomes a way to move around the feeling rather than through it.",
+    "constraint": "Complete one meaningful thing before beginning several new ones.",
+    "feedback": "Ask: Did my expression clarify something true, or simply create stimulation?",
+    "cost": "Refinement protects the 3 from becoming scattered, overextended, or admired without being deeply trusted.",
+    "test": "Reflection prompt: What wants to be expressed clearly, simply, and all the way through?"
+  },
+  "4": {
+    "name": "The Tetrad",
+    "title": "The Stone",
+    "planet": "Earth — Demeter",
+    "archetype": "The Builder",
+    "role": "The Architect / The Foundation-Keeper",
+    "form": "The Square",
+    "direction": "Downward and inward into durable form",
+    "archetypeMeaning": "This is the principle of durable form: the structure that orders, grounds, stabilizes, disciplines, protects, and tests whether a vision can actually bear weight.",
+    "roleMeaning": "The Architect designs what can hold; the Foundation-Keeper preserves continuity when others become intoxicated by novelty. This role carries reliability, craft, and the learning edge of confusing rigidity with strength.",
+    "formMeaning": "The Square is boundary, base, wall, floor, and measure. It teaches containment, sequence, responsibility, and the cost of making safety too narrow to breathe inside.",
+    "directionMeaning": "This current moves downward and inward into durable form. It compresses possibility into structure, but is invited to learn that permanence without adaptability becomes a closed structure.",
+    "piercing": "Your gift is structure: learning to build what lasts while keeping enough space for life to move.",
+    "archetypeText": "The Tetrad is manifestation: limit, corner, boundary, weight, and repeatable form. Where 4 appears, chaos is asked to become accountable. This structure does not merely dream the temple; it asks whether the foundation can bear weather, time, burden, and use.",
+    "wisdom": "True structure is not rigidity. It is ordered flexibility: a foundation strong enough to support growth.",
+    "pressure": [
+      "You seek procedure, sequence, rule, schedule, or boundary.",
+      "Chaos is converted into repeatable structure.",
+      "Action slows until the foundation is trustworthy.",
+      "You default to what is proven when stakes rise.",
+      "Responsibility becomes personal, sometimes too personal."
+    ],
+    "strain": [
+      "Rapid change with no parameters.",
+      "Ambiguity without a frame.",
+      "Rule-breaking treated as sophistication.",
+      "Fluid roles with no accountability.",
+      "Visionary enthusiasm without material execution."
+    ],
+    "eieia": {
+      "essence": "Material stability: form requires boundary, weight, and repetition.",
+      "impulse": "To build, order, preserve, repair, and make lasting.",
+      "energy": "Dense, gravitational, rhythmic. It accumulates power through repetition.",
+      "intelligence": "Reads weak foundations, load-bearing points, procedural gaps, and what will endure.",
+      "action": "To make vision inhabitable through disciplined sequence."
+    },
+    "trigger": "This pattern may feel strained by disorder, unpredictability, wasted effort, unclear roles, or responsibility that no one seems willing to carry.",
+    "distorted": "When unbalanced, the 4 may become rigid, overly serious, controlling, emotionally closed, or unable to rest without feeling unproductive.",
+    "relational": "In relationship, the 4 often loves through reliability, provision, planning, and repair. Its growth is remembering that order should serve life, not quietly measure it.",
+    "coherent": "Patient craftsmanship, dependable stewardship, grounded leadership, and structures that protect life without imenclosureing it.",
+    "reliable": "Execution, planning, maintenance, logistical clarity, long-term commitments, and turning vision into durable form.",
+    "awareness": "Notice when discipline starts to feel like punishment, or when rest starts to feel undeserved.",
+    "constraint": "Practice flexible structure. Keep the principle, but allow the form to breathe.",
+    "feedback": "Ask: Does my order help people feel safe and supported, or tense and monitored?",
+    "cost": "Refinement protects the 4 from building a stable life that has too little openness, play, or emotional air.",
+    "test": "Reflection prompt: What structure would support life here without narrowing it?"
+  },
+  "5": {
+    "name": "The Pentad",
+    "title": "The Wind",
+    "planet": "Mercury — Hermes",
+    "archetype": "The Adventurer",
+    "role": "The Explorer / The Disruptor",
+    "form": "The Pentagon / Pentagram",
+    "direction": "Centrifugal spiral through variation and risk",
+    "archetypeMeaning": "This is the principle of variation and release: the structure that detects stagnation, opens enclosure, introduces movement, and invites life to keep adapting.",
+    "roleMeaning": "The Explorer crosses boundaries to gather usable knowledge; the Disruptor prevents systems from mistaking repetition for life. This role carries adaptability, risk, and the learning edge of escape disguised as freedom.",
+    "formMeaning": "The Pentagon and Pentagram encode living proportion, organic growth, and the restless geometry of adaptation. They teach motion, embodiment, experiment, and the peril of scattering the center.",
+    "directionMeaning": "This current moves as a centrifugal spiral through variation and risk. It seeks oxygen, novelty, and expansion, but is invited to learn that mastery begins when movement survives commitment.",
+    "piercing": "Your gift is movement: learning to seek freedom in a way that still honors continuity and care.",
+    "archetypeText": "The Pentad is dynamic change: adaptation, disruption, appetite, risk, and the refusal of stagnation. Where 5 appears, life searches for exits, openings, alternate routes, forbidden doors, and fresh air. This structure does not deteriorate through motion; it deteriorates when motion becomes escape.",
+    "wisdom": "Freedom is not the absence of commitment. It is the ability to move, stay, choose, and adapt without compulsion.",
+    "pressure": [
+      "You introduce change before the room admits it needs change.",
+      "Confinement activates escape routes, experiments, and pivots.",
+      "New people, places, ideas, and risks become oxygen.",
+      "Stagnant systems are disrupted, sometimes before they are understood.",
+      "Intensity is mistaken for aliveness when stillness becomes unbearable."
+    ],
+    "strain": [
+      "Monotony with no meaningful variation.",
+      "Fixed identity without evolution.",
+      "Total predictability.",
+      "Surveillance, overcontrol, or pressured compliance.",
+      "Commitment presented as imenclosurement rather than chosen form."
+    ],
+    "eieia": {
+      "essence": "Dynamic change: life survives by adapting, mutating, and moving.",
+      "impulse": "To move, test, liberate, cross boundaries, and locate the exit others missed.",
+      "energy": "Mercurial, electric, restless. Invisible until it touches something.",
+      "intelligence": "Reads stagnation, hidden pathways, social openings, and what must be disrupted.",
+      "action": "To cross the boundary and return with usable knowledge."
+    },
+    "trigger": "This pattern may feel strained by monotony, confinement, over-control, surveillance, or routines that leave no room for meaningful variation.",
+    "distorted": "When unbalanced, the 5 may become restless, impulsive, easily bored, unfinished, or tempted to leave before discomfort has finished teaching.",
+    "relational": "In relationship, the 5 brings vitality, surprise, humor, and possibility. Its growth is discovering that depth is not a cage; it is freedom that survives repetition.",
+    "coherent": "Adaptive intelligence, embodied vitality, meaningful exploration, and motion joined to responsibility.",
+    "reliable": "Catalyzing change, cross-pollinating ideas, navigating uncertainty, rapid adaptation, and breaking stagnation.",
+    "awareness": "Notice whether you are moving toward aliveness or away from consequence.",
+    "constraint": "Complete one full cycle before opening the next door.",
+    "feedback": "Ask: Is this choice expanding life, or simply escaping discomfort?",
+    "cost": "Refinement protects the 5 from scattering energy across too many exits and losing the deeper freedom of mastery.",
+    "test": "Reflection prompt: What commitment would make my freedom stronger rather than smaller?"
+  },
+  "6": {
+    "name": "The Hexad",
+    "title": "The Hearth",
+    "planet": "Venus — Aphrodite",
+    "archetype": "The Nurturer",
+    "role": "The Caretaker / The Aesthetic Harmonizer",
+    "form": "The Hexagon",
+    "direction": "Centripetal gathering toward center",
+    "archetypeMeaning": "This is the principle of harmonic repair: the structure that gathers fragments, restores beauty, protects the vulnerable, and turns care into an organizing force.",
+    "roleMeaning": "The Caretaker preserves the living bond; the Aesthetic Harmonizer senses ugliness, imbalance, and relational fracture. This role carries devotion, hospitality, and the learning edge of control through care.",
+    "formMeaning": "The Hexagon is efficient harmony: the cell, the hive, the pattern where parts interlock without wasted space. It teaches proportion, stewardship, relational order, and the burden of maintaining the whole.",
+    "directionMeaning": "This current moves centripetally toward center. It gathers, repairs, and beautifies, but is invited to learn that love which removes another’s burden may also remove their strength.",
+    "piercing": "Your gift is care: learning to love in a way that strengthens others without carrying what is theirs to carry.",
+    "archetypeText": "The Hexad is harmony made functional: beauty, obligation, repair, devotion, and the intelligence of the whole. Where 6 appears, scattered pieces are gathered toward belonging. This structure senses what is neglected and instinctively moves to restore proportion.",
+    "wisdom": "Care becomes most mature when it restores dignity, responsibility, and beauty without creating hidden obligation.",
+    "pressure": [
+      "You attempt to restore balance across the system.",
+      "Tension is absorbed so the whole can continue functioning.",
+      "You prioritize cohesion over private impulse.",
+      "Unmet needs become visible and difficult to ignore.",
+      "You quietly begin maintaining what others are not maintaining."
+    ],
+    "strain": [
+      "Disharmony that no one addresses.",
+      "Neglect of duty, beauty, care, or shared responsibility.",
+      "Open fracture with no movement toward repair.",
+      "Chaotic environments with no emotional center.",
+      "Selfishness that damages the whole."
+    ],
+    "eieia": {
+      "essence": "Harmonic wholeness: fragments seeking rightful relation within a living pattern.",
+      "impulse": "To heal, protect, beautify, restore, and make the neglected whole again.",
+      "energy": "Warm, magnetic, enveloping. It creates a center of gravity.",
+      "intelligence": "Reads need, imbalance, aesthetic dissonance, and invisible maintenance labor.",
+      "action": "To create conditions in which life can flourish."
+    },
+    "trigger": "This pattern may feel strained by neglect, ingratitude, ugliness, relational fracture, disorder in the home-field, or feeling unneeded.",
+    "distorted": "When unbalanced, the 6 may over-give, over-manage, keep invisible ledgers, pursue perfection, or turn care into quiet control.",
+    "relational": "In relationship, the 6 often creates warmth, repair, and belonging. Its growth is giving without binding and receiving without needing to earn love through usefulness.",
+    "coherent": "Protective love, restorative beauty, mature devotion, and care that strengthens rather than absorbs.",
+    "reliable": "Hospitality, repair, emotional labor, aesthetic order, protection, community care, and restoring broken trust.",
+    "awareness": "Notice when giving begins to carry an unspoken expectation of repayment or recognition.",
+    "constraint": "Let others carry their rightful burden. Support growth without removing every consequence.",
+    "feedback": "Ask: Does my care help this person become stronger, freer, and more responsible?",
+    "cost": "Refinement protects the 6 from resentment, exhaustion, and love that quietly becomes obligation.",
+    "test": "Reflection prompt: What would care look like if it strengthened both of us?"
+  },
+  "7": {
+    "name": "The Heptad",
+    "title": "The Veil",
+    "planet": "Neptune — Athena",
+    "archetype": "The Seeker",
+    "role": "The Philosopher / The Sacred Investigator",
+    "form": "The Heptagon",
+    "direction": "Inward and downward toward hidden structure",
+    "archetypeMeaning": "This is the principle of hidden structure and sacred severance: the part of consciousness that withdraws from noise to find what survives examination.",
+    "roleMeaning": "The Philosopher questions the given world; the Sacred Investigator descends beneath appearances until easy answers collapse. This role carries discernment, solitude, and the learning edge of exile mistaken for wisdom.",
+    "formMeaning": "The Heptagon resists easy construction. It teaches irreducible mystery, incompletion before the infinite, and the humility required when reality exceeds the instrument of measurement.",
+    "directionMeaning": "This current moves inward and downward toward hidden structure. It seeks depth, signal, and truth beneath surface, but is invited to learn to return from the cave with warmth still intact.",
+    "piercing": "Your gift is discernment: learning to seek depth while still returning to connection, warmth, and lived participation.",
+    "archetypeText": "The Heptad is irreducible mystery: the prime that refuses easy construction, the threshold where surface explanations fail. Where 7 appears, the obvious becomes suspect. This structure descends beneath appearance, severs false certainty, and searches for what remains true after illusion falls away.",
+    "wisdom": "The 7 sees beneath the surface. Its maturity is bringing insight back into life in a form others can receive and use.",
+    "pressure": [
+      "You withdraw to isolate variables and reduce noise.",
+      "Surface explanations are interrogated until they crack.",
+      "Action pauses until the hidden structure is understood.",
+      "Contradictions become louder than consensus.",
+      "Solitude becomes the chamber where perception sharpens."
+    ],
+    "strain": [
+      "Constant external engagement without reflection.",
+      "Pressure to accept what has not been examined.",
+      "Noise, shallow interaction, pressured conformity, or performative certainty.",
+      "Rapid action invitationed before understanding.",
+      "People who confuse confidence with truth."
+    ],
+    "eieia": {
+      "essence": "Irreducible mystery: reality always exceeds the map.",
+      "impulse": "To understand, penetrate, discern, and see behind appearance.",
+      "energy": "Still, penetrating, oceanic. Quiet on the surface, immense beneath.",
+      "intelligence": "Reads hidden structures, subtle contradictions, false premises, and questions others stopped asking.",
+      "action": "To enter the cave of unknowing and return with usable fragments of truth."
+    },
+    "trigger": "This pattern may feel strained by deception, superficiality, pressured certainty, noise, conformity, or pressure to accept what has not been examined.",
+    "distorted": "When unbalanced, the 7 may withdraw too far, become overly skeptical, mistake distance for wisdom, or use analysis to avoid being touched by life.",
+    "relational": "In relationship, the 7 needs space to process and understand. Its growth is learning to communicate that need clearly and return before distance feels like disappearance.",
+    "coherent": "Discernment without dismissiveness. Solitude without exile. Precision joined to living warmth.",
+    "reliable": "Deep analysis, pattern recognition, spiritual discernment, research, hidden truth, and separating signal from noise.",
+    "awareness": "Notice when depth becomes a hiding place and understanding substitutes for experience.",
+    "constraint": "Bring one insight back into a concrete act, conversation, or practice.",
+    "feedback": "Ask: Is this solitude helping me return with clarity, or helping me avoid contact?",
+    "cost": "Refinement protects the 7 from becoming accurate but unreachable, perceptive but lonely.",
+    "test": "Reflection prompt: What truth can I bring back into relationship today?"
+  },
+  "8": {
+    "name": "The Ogdoad",
+    "title": "The Tower",
+    "planet": "Saturn — Kronos",
+    "archetype": "The Ruler",
+    "role": "The Executive / The Power-Wielder",
+    "form": "The Octagon",
+    "direction": "Ascending spiral through consequence and scale",
+    "archetypeMeaning": "This is the principle of force under consequence: the structure that handles power, leverage, authority, resources, command, and the ethical burden of scale.",
+    "roleMeaning": "The Executive converts intention into outcome; the Power-Wielder is asked to decide whether force will protect life or feed domination. This role carries strategy, authority, and the learning edge of existing only through control.",
+    "formMeaning": "The Octagon is the mediating form between square and circle: matter disciplined toward higher order. It teaches containment of force, transitional authority, and consequence made visible.",
+    "directionMeaning": "This current ascends through consequence and scale. It gathers power into structure, but is invited to learn that command without stewardship becomes imenclosurement at the top.",
+    "piercing": "Your gift is power: learning to lead, build, and influence with principle, stewardship, and trust.",
+    "archetypeText": "The Ogdoad is power under consequence: leverage, authority, hierarchy, resource, strategy, and command. Where 8 appears, stakes multiply. Weakness in structure becomes expensive, and intention must prove itself through outcome.",
+    "wisdom": "Power itself is not the problem. Unconscious power is. Mature power protects, circulates, and builds capacity in others.",
+    "pressure": [
+      "You consolidate control, resources, authority, or leverage.",
+      "The field is evaluated by outcome, efficiency, and consequence.",
+      "Weakness in leadership becomes intolerable.",
+      "You move to secure position before instability spreads.",
+      "Emotion may be converted into strategy before it is felt."
+    ],
+    "strain": [
+      "Power vacuums.",
+      "Incompetence with authority.",
+      "Inefficiency that wastes resources.",
+      "Subordination without influence.",
+      "Systems with no measurable output or consequence."
+    ],
+    "eieia": {
+      "essence": "Regenerative power: authority that either circulates life or hoards it.",
+      "impulse": "To master, scale, command, protect, acquire, and wield force toward outcome.",
+      "energy": "Dense, magnetic, strategic. It accumulates force through pressure.",
+      "intelligence": "Reads leverage, hierarchy, stakes, resources, weakness, and hidden influence.",
+      "action": "To build structures others inhabit, for flourishing or ruin."
+    },
+    "trigger": "This pattern may feel strained by powerlessness, disrespect, betrayal, instability, incompetence, or being subject to weak authority.",
+    "distorted": "When unbalanced, the 8 may become controlling, intimidating, overly strategic, emotionally guarded, or too focused on utility and outcome.",
+    "relational": "In relationship, the 8 often protects fiercely and values strength. Its growth is allowing tenderness, trust, and vulnerability to exist without feeling like a loss of command.",
+    "coherent": "Ethical leadership, disciplined ambition, protective strength, and stewardship governed by principle rather than appetite.",
+    "reliable": "Strategy, resource management, executive decision, scaling systems, command under pressure, and navigating power dynamics.",
+    "awareness": "Notice when control becomes a substitute for trust.",
+    "constraint": "Submit force to principle before outcome. Practice generosity without strategic calculation.",
+    "feedback": "Ask: Do people under my influence feel stronger, safer, and more capable?",
+    "cost": "Refinement protects the 8 from becoming powerful but guarded, successful but difficult to approach.",
+    "test": "Reflection prompt: Where can I use strength to create trust rather than control?"
+  },
+  "9": {
+    "name": "The Ennead",
+    "title": "The River",
+    "planet": "Mars — Sophia",
+    "archetype": "The Humanitarian",
+    "role": "The Sage-Healer / The Compassionate Completer",
+    "form": "The Enneagram",
+    "direction": "Omnidirectional completion and release",
+    "archetypeMeaning": "This is the principle of completion and release: the structure that perceives the whole field, gathers the fragments, feels the suffering, and knows when a cycle must end.",
+    "roleMeaning": "The Sage-Healer carries compassion through lived understanding; the Compassionate Completer helps unfinished things reach closure. This role carries mercy, synthesis, and the learning edge of overextension inside the whole.",
+    "formMeaning": "The Enneagram is the map of completion, recurrence, and return. It teaches wholeness, circulation, integration, and the mystery by which endings feed beginnings.",
+    "directionMeaning": "This current moves omnidirectionally through completion and release. It widens beyond the personal, but is invited to learn that universal compassion without boundary overwhelms the instrument of service.",
+    "piercing": "Your gift is wholeness: learning to include yourself in the compassion you so readily extend to others.",
+    "archetypeText": "The Ennead is completion: the final single digit carrying memory of the whole cycle. Where 9 appears, the personal widens toward the universal. Endings, forgiveness, grief, service, and release become unavoidable. This structure feels the total field, sometimes before it can locate its own boundary inside it.",
+    "wisdom": "Compassion is strongest when it has boundaries. Service becomes sustainable when the servant remains whole.",
+    "pressure": [
+      "You move toward closure, reconciliation, or release.",
+      "Fragments are gathered into a larger picture.",
+      "Personal conflict is widened into universal meaning.",
+      "You absorb emotional atmosphere from the whole field.",
+      "The unfinished asks to be completed, forgiven, grieved, or relinquished."
+    ],
+    "strain": [
+      "Endless cycles with no conclusion.",
+      "Narrow self-interest without larger meaning.",
+      "Fragmentation without integration.",
+      "Refusal to let go.",
+      "Cruelty toward the vulnerable or forgotten."
+    ],
+    "eieia": {
+      "essence": "Universal completion: the end understood as the beginning returning to consciousness.",
+      "impulse": "To complete, release, forgive, serve, and widen beyond the personal self.",
+      "energy": "Flowing, warm, encompassing. A river moving toward the sea.",
+      "intelligence": "Reads the whole picture, collective suffering, endings, and what must be released.",
+      "action": "To serve from fullness rather than depletion."
+    },
+    "trigger": "This pattern may feel strained by cruelty, exclusion, unresolved suffering, unfinished grief, meaninglessness, or cycles that never reach closure.",
+    "distorted": "When unbalanced, the 9 may over-absorb, self-neglect, avoid necessary endings, forgive before truth is spoken, or dissolve personal responsibility into universal feeling.",
+    "relational": "In relationship, the 9 brings mercy, spaciousness, and perspective. Its growth is letting compassion include honest boundaries and clear self-location.",
+    "coherent": "Integrated wisdom, compassionate clarity, graceful endings, and service without self-erasure.",
+    "reliable": "Completing cycles, holding universal perspective, teaching through lived wisdom, grief work, mercy, and humanitarian service.",
+    "awareness": "Notice when you are holding everyone’s suffering while ignoring the exhaustion in your own body.",
+    "constraint": "Let compassion include you. Name the boundary before service becomes depletion.",
+    "feedback": "Ask: What ending, boundary, or truth would allow care to become sustainable?",
+    "cost": "Refinement protects the 9 from overextending, dissolving, or serving from depletion rather than fullness.",
+    "test": "Reflection prompt: What needs completion so a healthier beginning can appear?"
+  },
+  "11": {
+    "name": "The Undecad",
+    "title": "The Amplifier",
+    "planet": "Uranus — Prometheus",
+    "archetype": "The Visionary Initiate",
+    "role": "The Lightning Rod / The Prophetic Witness",
+    "form": "Twin Pillars",
+    "direction": "Vertical oscillation between vision and embodiment",
+    "archetypeMeaning": "This is the principle of amplified signal: the structure that receives subtle charge, intensifies pattern, and invites hidden meaning into conscious recognition.",
+    "roleMeaning": "The Lightning Rod attracts voltage from the field; the Prophetic Witness must translate intensity into service rather than identity. This role carries vision, sensitivity, and the learning edge of mistaking charge for truth.",
+    "formMeaning": "Twin Pillars indicate doubled polarity: two vertical channels between above and below. They teach transmission, tension, threshold, and the invitation that voltage be given a vessel.",
+    "directionMeaning": "This current oscillates vertically between vision and embodiment. It receives from above and must ground below, because revelation that cannot descend becomes ungrounded intensity.",
+    "piercing": "Your gift is heightened perception: learning to ground intensity into service, craft, and steadiness.",
+    "archetypeText": "The Undecad is not merely an enlarged Dyad. It is relational signal intensified into voltage. Where 2 mirrors the field, 11 amplifies it. Ordinary input becomes charged pattern. Subtle feeling becomes revelation or overwhelm. The vessel must become strong enough for the current it receives.",
+    "wisdom": "The 11 carries amplified signal. Its maturity is not more intensity, but clearer embodiment and more useful transmission.",
+    "pressure": [
+      "Input arrives with unusual symbolic or emotional charge.",
+      "You oscillate between connection, overwhelm, inspiration, and withdrawal.",
+      "The field is amplified through your nervous system.",
+      "Meaning appears faster than ordinary explanation can contain.",
+      "Intensity invitations translation into speech, art, service, or embodied discipline."
+    ],
+    "strain": [
+      "Dead practicality with no symbolic dimension.",
+      "Emotional neutrality enforced as a permanent state.",
+      "Stable low-intensity equilibrium for too long.",
+      "Suppression of vision or intuitive perception.",
+      "No vessel, rhythm, or practice for excess signal."
+    ],
+    "eieia": {
+      "essence": "Amplified relational signal: the mirror-principle charged into visionary intensity.",
+      "impulse": "To receive, reveal, translate, awaken, and give meaning to what presses through the ordinary field.",
+      "energy": "Electric, oscillating, high-frequency. Connection becoming voltage.",
+      "intelligence": "Reads symbolic pressure, emotional charge, threshold moments, and signals others miss.",
+      "action": "To ground intensity into service before it becomes fragmentation."
+    },
+    "trigger": "This pattern may feel strained by overstimulation, symbolic overload, emotional saturation, suppressed vision, or environments with no room for meaningful depth.",
+    "distorted": "When unbalanced, the 11 may become overstimulated, inflated, fragmented, unstable, or tempted to treat intensity as proof of accuracy.",
+    "relational": "In relationship, the 11 can awaken perception and name subtle patterns. Its growth is translating intensity gently enough that others can receive it and trust it.",
+    "coherent": "Grounded inspiration, disciplined receptivity, catalytic speech, and heightened perception translated into usable form.",
+    "reliable": "Intuitive pattern detection, symbolic translation, threshold moments, visionary synthesis, and awakening dormant perception.",
+    "awareness": "Notice when being charged begins to feel more important than being clear, kind, or accurate.",
+    "constraint": "Ground every signal through body, craft, routine, action, or service.",
+    "feedback": "Ask: Did I transmit something useful, or simply amplify what I was feeling?",
+    "cost": "Refinement protects the 11 from becoming signal without vessel: vivid, but hard to stabilize or trust.",
+    "test": "Reflection prompt: How can this insight become something grounded, helpful, and shareable?"
+  }
+};
+
+  const LAST_DATE_KEY = 'paaLastBirthdate';
+  const LAST_NAME_KEY = 'paaLastFullName';
+  const qs = s => document.querySelector(s);
+  const qsa = s => [...document.querySelectorAll(s)];
+  const setText = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value||''; };
+  function digitSum(value){ return String(value).split('').map(Number).reduce((a,b)=>a+b,0); }
+  function reduceBirthdate(dateString){ const digits=dateString.replace(/\D/g,'').split('').map(Number); const first=digits.reduce((a,b)=>a+b,0); const steps=[first]; let current=first; while(current>9&&current!==11){ current=digitSum(current); steps.push(current); } return {digits,first,steps,root:current}; }
+  function showError(msg){ const box=qs('#errorBox'); if(!box)return; box.textContent=msg; box.style.display='block'; }
+  function clearError(){ const box=qs('#errorBox'); if(!box)return; box.textContent=''; box.style.display='none'; }
+  function fillList(id,items){ const el=document.getElementById(id); if(!el)return; el.innerHTML=''; (items||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;el.appendChild(li);}); }
+  function renderCalculation(result){ const el=qs('#calcPath'); if(!el)return; el.innerHTML=`<div class="calc-line"><span>Birthdate digits</span><span>${result.digits.join(' + ')}</span></div><div class="calc-line"><span>Initial sum</span><span>${result.first}</span></div><div class="calc-line"><span>Reduction path</span><span>${result.steps.join(' → ')}</span></div><div class="calc-line"><strong>Birth Root Glyph</strong><strong>${result.root}</strong></div>`; el.style.display='block'; }
+  function activateTab(name){ qsa('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name)); qsa('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${name}`)); }
+  function renderGlyph(root,result){ const g=glyphs[String(root)]; if(!g){showError('No glyph doctrine exists for that result.');return false;} setText('glyphNumber',root);setText('glyphName',g.name);setText('glyphSubtitle',g.title);setText('piercing',g.piercing); const planet=qs('#glyphPlanet');if(planet)planet.innerHTML=`<span class="pill">${g.planet}</span>`; setText('archetypeValue',g.archetype);setText('roleValue',g.role);setText('formValue',g.form);setText('directionValue',g.direction);setText('archetypeMeaning',g.archetypeMeaning);setText('roleMeaning',g.roleMeaning);setText('formMeaning',g.formMeaning);setText('directionMeaning',g.directionMeaning);setText('archetypeText',g.archetypeText);setText('wisdom',g.wisdom);fillList('emergesList',g.pressure);fillList('breaksList',g.strain);setText('testLine',g.test);setText('essence',g.eieia.essence);setText('impulse',g.eieia.impulse);setText('energy',g.eieia.energy);setText('intelligence',g.eieia.intelligence);setText('action',g.eieia.action);setText('trigger',g.trigger);setText('distorted',g.distorted);setText('relational',g.relational);setText('coherent',g.coherent);setText('reliable',g.reliable);setText('awareness',g.awareness);setText('constraint',g.constraint);setText('feedback',g.feedback);setText('cost',g.cost);if(result)renderCalculation(result);activateTab('overview');const reading=qs('#reading');reading.style.display='block';reading.scrollIntoView({behavior:'smooth',block:'start'});return true; }
+  function revealFromDate(date){ clearError();const fullName=qs('#fullName')?.value.trim();if(!fullName){showError('Enter your full birth name first.');return;}if(!date){showError('Enter your birthdate first.');return;}const selected=new Date(`${date}T00:00:00`);const today=new Date();today.setHours(23,59,59,999);if(selected>today){showError('Enter a birthdate that is not in the future.');return;}const result=reduceBirthdate(date);if(renderGlyph(result.root,result)){sessionStorage.setItem(LAST_DATE_KEY,date);sessionStorage.setItem(LAST_NAME_KEY,fullName);} }
+  function setAdvancedStatus(message){ const el=qs('#advancedStatus');if(el)el.textContent=message||''; }
+  function renderAdvancedReading(payload){ const out=qs('#advancedReadingOutput');if(!out)return;const reading=payload.reading||{};const labels={structuralSignature:'Structural Signature',birthRoot:'Birth Root',nameGlyph:'Name Glyph',orderedRelationship:'Ordered Relationship',eieia:'EIEIA Analysis',pressureGate:'Pressure Gate',failurePattern:'Failure Pattern',regulationPractice:'Regulation Practice',integrationTask:'Integration Task',hieroanamneticQuestion:'Hieroanamnetic Question'};out.innerHTML='';Object.entries(labels).forEach(([key,label])=>{const value=reading[key];if(value==null)return;const article=document.createElement('article');article.className=`result-card ${['structuralSignature','orderedRelationship','hieroanamneticQuestion'].includes(key)?'wide':''}`;const h=document.createElement('h3');h.textContent=label;article.appendChild(h);const p=document.createElement('p');p.textContent=typeof value==='string'?value:JSON.stringify(value,null,2);article.appendChild(p);out.appendChild(article);});if(!out.children.length){const p=document.createElement('p');p.textContent=reading.raw||'The reading returned no displayable sections.';out.appendChild(p);}qs('#advancedPreview')?.classList.remove('locked');const overlay=qs('#lockOverlay');if(overlay)overlay.style.display='none';activateTab('advanced'); }
+  async function beginCheckout(){ clearError();const fullName=qs('#fullName')?.value.trim();const birthDate=qs('#birthdate')?.value;if(!fullName||!birthDate){showError('Enter your full birth name and birthdate before continuing.');return;}sessionStorage.setItem(LAST_NAME_KEY,fullName);sessionStorage.setItem(LAST_DATE_KEY,birthDate);setAdvancedStatus('Opening secure checkout…');try{const response=await fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const data=await response.json();if(!response.ok||!data.url)throw new Error(data.error||'Checkout could not be opened.');location.href=data.url;}catch(error){setAdvancedStatus('');showError(error.message||'Checkout could not be opened.');} }
+  async function generatePaidReading(sessionId){const fullName=sessionStorage.getItem(LAST_NAME_KEY);const birthDate=sessionStorage.getItem(LAST_DATE_KEY);if(!fullName||!birthDate){showError('Your saved name or birthdate is missing. Enter both again, then reopen the advanced reading.');return;}qs('#fullName').value=fullName;qs('#birthdate').value=birthDate;revealFromDate(birthDate);activateTab('advanced');setAdvancedStatus('Payment verified. Forging your reading…');try{const response=await fetch('/api/generate-reading',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,birthDate,sessionId,tier:'paid'})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The reading could not be generated.');renderAdvancedReading(data);setAdvancedStatus('');history.replaceState({},document.title,location.pathname+'#reading');}catch(error){showError(error.message||'The reading could not be generated.');setAdvancedStatus('');} }
+  qs('#revealBtn')?.addEventListener('click',()=>revealFromDate(qs('#birthdate')?.value));
+  qs('#purchaseReading')?.addEventListener('click',beginCheckout);
+  qsa('.tab').forEach(btn=>btn.addEventListener('click',()=>activateTab(btn.dataset.tab)));
+  (function restore(){const n=sessionStorage.getItem(LAST_NAME_KEY),d=sessionStorage.getItem(LAST_DATE_KEY);if(n)qs('#fullName').value=n;if(d)qs('#birthdate').value=d;const params=new URLSearchParams(location.search);if(params.get('checkout')==='success'&&params.get('session_id'))generatePaidReading(params.get('session_id'));if(params.get('checkout')==='cancelled'){setAdvancedStatus('Checkout was cancelled. No reading was generated.');history.replaceState({},document.title,location.pathname+'#reading');}})();
+</script>
+  <!-- PAA Newsletter Popup -->
+<style>
+  .paa-newsletter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 20, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .paa-newsletter-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .paa-newsletter-box {
+    width: min(92%, 520px);
+    background: linear-gradient(
+      145deg,
+      rgba(18, 24, 45, 0.96),
+      rgba(12, 14, 28, 0.98)
+    );
+    border: 1px solid rgba(120, 180, 255, 0.18);
+    border-radius: 24px;
+    padding: 42px 34px;
+    box-shadow:
+      0 20px 80px rgba(0,0,0,0.45),
+      0 0 40px rgba(86, 160, 255, 0.08);
+    color: white;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .paa-newsletter-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top right,
+      rgba(0, 212, 255, 0.10),
+      transparent 40%);
+    pointer-events: none;
+  }
+
+  .paa-newsletter-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  .paa-newsletter-close:hover {
+    color: white;
+    transform: scale(1.08);
+  }
+
+  .paa-newsletter-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.03em;
+  }
+
+  .paa-newsletter-text {
+    color: rgba(255,255,255,0.78);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+
+  .paa-newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .paa-newsletter-input {
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.25s ease;
+  }
+
+  .paa-newsletter-input:focus {
+    border-color: rgba(100, 180, 255, 0.5);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .paa-newsletter-button {
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+      135deg,
+      #4da3ff,
+      #7b61ff
+    );
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+  }
+
+  .paa-newsletter-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(77,163,255,0.25);
+  }
+
+  .paa-newsletter-note {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+  }
+</style>
+
+<div class="paa-newsletter-overlay" id="paaNewsletter">
+  <div class="paa-newsletter-box">
+    
+    <button class="paa-newsletter-close" id="closeNewsletter">
+      ×
+    </button>
+
+    <div class="paa-newsletter-title">
+      Join the PAA Community
+    </div>
+
+    <div class="paa-newsletter-text">
+      Receive insights, essays, and observations from Pythagorean Arithmosophic Anamnesis.
+    </div>
+
+    <form
+      class="paa-newsletter-form"
+      action="https://formspree.io/f/xdajldbq"
+      method="POST"
+    >
+      <input
+        type="email"
+        name="email"
+        class="paa-newsletter-input"
+        placeholder="Enter your email"
+        required
+      >
+
+      <button type="submit" class="paa-newsletter-button">
+        Join the PAA Community
+      </button>
+    </form>
+
+    <div class="paa-newsletter-note">
+      Initiatory thresholds and thoughtforms sent weekly
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const newsletterPopup = document.getElementById("paaNewsletter");
+  const closeNewsletter = document.getElementById("closeNewsletter");
+
+  // Show popup after 30 seconds
+  setTimeout(() => {
+    newsletterPopup.classList.add("active");
+  }, 30000);
+
+  // Close popup
+  closeNewsletter.addEventListener("click", () => {
+    newsletterPopup.classList.remove("active");
+  });
+
+  // Optional: close when clicking outside
+  newsletterPopup.addEventListener("click", (e) => {
+    if (e.target === newsletterPopup) {
+      newsletterPopup.classList.remove("active");
+    }
+  });
+</script>
+</body>
+</html>
